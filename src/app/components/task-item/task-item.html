@@ -1,0 +1,117 @@
+<!--
+  TEMPLATE: TaskItem
+
+  Este es el HTML que muestra UNA tarjeta de tarea.
+  Estructura:
+  1. Contenedor principal con clase CSS dinámica según prioridad
+  2. Checkbox para marcar como completada
+  3. Contenido (título, descripción, fecha)
+  4. Botón para eliminar
+-->
+
+<!--
+  Contenedor principal de la tarjeta
+
+  [class]: Binding dinámico de clases CSS
+  - 'task-item': clase base (siempre)
+  - obtenerClasePrioridad(): clase dinámica según prioridad (priority-high, priority-medium, priority-low)
+  - 'completed': se agrega solo si tarea().completada es true
+
+  ¿Por qué [class] y no class=""?
+  - [class] es un binding, se actualiza automáticamente cuando los datos cambian
+  - class="" es estático, no cambia
+-->
+<div
+  [class]="'task-item ' + obtenerClasePrioridad() + (tarea().completada ? ' completed' : '')">
+
+  <!--
+    Checkbox para marcar/desmarcar como completada
+
+    type="checkbox": Input de tipo checkbox (✓)
+    [checked]: Binding para marcar o desmarcar según tarea().completada
+    (change): Escucha el evento cuando el usuario hace clic en el checkbox
+    → Cuando cambia, ejecuta manejarAlternarCompletada()
+
+    Flujo:
+    1. Usuario hace clic en el checkbox
+    2. Se dispara el evento (change)
+    3. Se ejecuta manejarAlternarCompletada()
+    4. Ese método emite el output alAlternarCompletada
+    5. El padre recibe el evento y actualiza el estado en el servicio
+    6. El signal se actualiza y este componente se re-renderiza automáticamente
+  -->
+  <input
+    type="checkbox"
+    [checked]="tarea().completada"
+    (change)="manejarAlternarCompletada()"
+    class="task-checkbox"
+  />
+
+  <!--
+    Contenido de la tarea (título, descripción, fecha)
+  -->
+  <div class="task-content">
+
+    <!--
+      Título de la tarea
+
+      {{ tarea().titulo }}: Interpolación - muestra el valor de titulo
+      - {{ }} es como "imprimir" una variable en el HTML
+      - tarea() es una función signal, por eso lleva ()
+      - .titulo accede a la propiedad titulo del objeto Tarea
+    -->
+    <h3 class="task-title">{{ tarea().titulo }}</h3>
+
+    <!--
+      Descripción (solo si existe)
+
+      @if: Control flow nativo de Angular (reemplaza *ngIf)
+      - Solo muestra el <p> si tarea().descripcion existe (no es undefined)
+
+      ¿Por qué @if?
+      - Es más moderno y eficiente que *ngIf
+      - Más fácil de leer y entender
+    -->
+    @if (tarea().descripcion) {
+      <p class="task-description">{{ tarea().descripcion }}</p>
+    }
+
+    <!--
+      Fecha de creación
+
+      {{ tarea().creadaEn | date:'short' }}
+      - tarea().creadaEn: obtiene el objeto Date
+      - | date:'short': PIPE que formatea la fecha
+        - 'short' → "2/11/26, 10:30 AM"
+        - Otros formatos: 'long', 'medium', 'shortDate', etc.
+
+      ¿Qué es un pipe?
+      - Es una función de transformación que se usa en el template
+      - Sintaxis: valor | nombreDelPipe:parámetros
+      - Ejemplo: {{ precio | currency:'USD' }} → "$50.00"
+    -->
+    <small class="task-date">
+      Creada: {{ tarea().creadaEn | date:'short' }}
+    </small>
+  </div>
+
+  <!--
+    Botón de eliminar
+
+    (click): Escucha el evento click
+    → Cuando se hace clic, ejecuta manejarEliminar()
+
+    Flujo:
+    1. Usuario hace clic en el botón "Eliminar"
+    2. Se dispara el evento (click)
+    3. Se ejecuta manejarEliminar()
+    4. Ese método emite el output alEliminar con el ID de la tarea
+    5. El padre recibe el evento y elimina la tarea del servicio
+  -->
+  <button
+    (click)="manejarEliminar()"
+    class="task-delete-btn"
+    type="button">
+    🗑️ Eliminar
+  </button>
+</div>

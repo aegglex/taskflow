@@ -1,0 +1,81 @@
+/**
+ * ESTILOS PRINCIPALES: App
+ *
+ * Estilos globales de la aplicación
+ */
+
+/**
+ * Contenedor principal
+ */
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem 1rem;
+}
+
+/**
+ * Header - Encabezado
+ */
+.app-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: white;
+}
+
+.app-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.app-subtitle {
+  font-size: 1.25rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/**
+ * Main - Contenido principal
+ */
+.app-main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/**
+ * Footer - Pie de página
+ */
+.app-footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 2rem 0;
+  color: white;
+  opacity: 0.8;
+}
+
+.app-footer p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/**
+ * RESPONSIVE: Adaptación para móviles
+ */
+@media (max-width: 640px) {
+  .app-container {
+    padding: 1rem 0.5rem;
+  }
+
+  .app-title {
+    font-size: 2rem;
+  }
+
+  .app-subtitle {
+    font-size: 1rem;
+  }
+
+  .app-header {
+    margin-bottom: 2rem;
+  }
+}

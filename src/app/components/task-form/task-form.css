@@ -1,0 +1,271 @@
+/**
+ * ESTILOS: TaskForm
+ *
+ * Estilos para el formulario de creación de tareas
+ */
+
+/**
+ * Contenedor principal del formulario
+ */
+.form-container {
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/**
+ * Título del formulario
+ */
+.form-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem 0;
+  color: #1f2937;
+  text-align: center;
+}
+
+/**
+ * Formulario
+ */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/**
+ * Grupo de campos (label + input + error)
+ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/**
+ * Etiquetas (labels)
+ */
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/**
+ * Asterisco rojo para campos obligatorios
+ */
+.required {
+  color: #ef4444;
+}
+
+/**
+ * Texto "(opcional)" gris
+ */
+.optional {
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+/**
+ * Inputs y textareas - Estilos base
+ *
+ * appearance: none → Elimina estilos predeterminados del navegador
+ * border: 2px solid #d1d5db → Borde gris
+ * border-radius: 8px → Esquinas redondeadas
+ * padding: 0.75rem → Espacio interno
+ * font-size: 1rem → Tamaño de fuente
+ * transition: all 0.2s ease → Animación suave
+ * resize: vertical → Permite cambiar altura (solo textareas)
+ */
+.form-input {
+  appearance: none;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 1rem;
+  color: #1f2937;
+  background-color: white;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+/**
+ * Textarea - permite cambiar altura verticalmente
+ */
+textarea.form-input {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/**
+ * Input en foco (cuando el usuario está escribiendo)
+ *
+ * :focus → Se aplica cuando el input tiene el foco
+ * outline: none → Elimina el outline predeterminado del navegador
+ * border-color: #3b82f6 → Borde azul
+ * box-shadow → Sombra azul suave alrededor del input
+ */
+.form-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/**
+ * Input con error
+ *
+ * Se aplica cuando esInvalido() retorna true
+ * border-color: #ef4444 → Borde rojo
+ */
+.form-input-error {
+  border-color: #ef4444;
+}
+
+/**
+ * Input con error en foco
+ *
+ * Sombra roja en lugar de azul
+ */
+.form-input-error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/**
+ * Select (lista desplegable)
+ *
+ * Similar a los inputs, pero con cursor pointer
+ */
+.form-select {
+  appearance: none;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 1rem;
+  color: #1f2937;
+  background-color: white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 12px;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/**
+ * Mensaje de error
+ *
+ * Texto rojo pequeño que aparece debajo del input
+ */
+.form-error {
+  font-size: 0.875rem;
+  color: #ef4444;
+  margin-top: -0.25rem;
+}
+
+/**
+ * Contenedor de acciones (botones)
+ */
+.form-actions {
+  margin-top: 0.5rem;
+}
+
+/**
+ * Botón de submit
+ *
+ * padding: 0.875rem 2rem → Espacio interno (más ancho que alto)
+ * background-color: #3b82f6 → Azul
+ * color: white → Texto blanco
+ * border: none → Sin borde
+ * border-radius: 8px → Esquinas redondeadas
+ * font-size: 1rem → Tamaño de fuente
+ * font-weight: 600 → Semi-negrita
+ * cursor: pointer → Manita al pasar el mouse
+ * transition → Animación suave
+ * width: 100% → Ocupa todo el ancho
+ */
+.btn-submit {
+  padding: 0.875rem 2rem;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+/**
+ * Botón hover (cuando pasas el mouse)
+ */
+.btn-submit:hover:not(:disabled) {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/**
+ * Botón active (cuando lo presionas)
+ */
+.btn-submit:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/**
+ * Botón deshabilitado
+ *
+ * :disabled → Se aplica cuando el botón tiene el atributo disabled
+ * background-color: #9ca3af → Gris
+ * cursor: not-allowed → Cursor de "prohibido"
+ * opacity: 0.6 → Semi-transparente
+ *
+ * También usamos la clase .btn-submit-disabled para el mismo propósito
+ */
+.btn-submit:disabled,
+.btn-submit-disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/**
+ * Placeholder - texto de ejemplo dentro de inputs
+ *
+ * ::placeholder → Pseudo-elemento que apunta al placeholder
+ */
+.form-input::placeholder,
+textarea.form-input::placeholder {
+  color: #9ca3af;
+}
+
+/**
+ * RESPONSIVE: Adaptación para móviles
+ */
+@media (max-width: 640px) {
+  .form-container {
+    padding: 1.5rem;
+    margin: 0 1rem 2rem 1rem;
+  }
+
+  .form-title {
+    font-size: 1.25rem;
+  }
+
+  .form-input,
+  .form-select {
+    font-size: 16px; /* 16px previene zoom automático en iOS */
+  }
+}

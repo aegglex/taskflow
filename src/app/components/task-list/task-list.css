@@ -1,0 +1,104 @@
+/**
+ * ESTILOS: TaskList
+ *
+ * Estilos para el contenedor de la lista de tareas
+ */
+
+/**
+ * Contenedor principal de la lista
+ *
+ * max-width: 800px → La lista no será más ancha que 800px
+ * margin: 0 auto → Centra el contenedor horizontalmente
+ * padding: 2rem → Espacio interno
+ */
+.task-list-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/**
+ * Título "Mis Tareas"
+ *
+ * font-size: 2rem → Tamaño grande
+ * font-weight: 700 → Negrita
+ * margin-bottom: 1.5rem → Espacio abajo
+ * color: #1f2937 → Gris oscuro
+ */
+.task-list-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #1f2937;
+  text-align: center;
+}
+
+/**
+ * Estado vacío (cuando no hay tareas)
+ *
+ * display: flex → Los elementos se alinean con flexbox
+ * flex-direction: column → Apila verticalmente
+ * align-items: center → Centra horizontalmente
+ * justify-content: center → Centra verticalmente
+ * padding: 4rem 2rem → Espacio interno grande
+ * text-align: center → Texto centrado
+ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  background-color: #f9fafb;
+  border-radius: 12px;
+  border: 2px dashed #d1d5db;
+}
+
+/**
+ * Icono del estado vacío (emoji 📝)
+ */
+.empty-state-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+/**
+ * Texto principal del estado vacío
+ */
+.empty-state-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #4b5563;
+  margin: 0 0 0.5rem 0;
+}
+
+/**
+ * Texto de sugerencia (hint)
+ */
+.empty-state-hint {
+  font-size: 0.875rem;
+  color: #9ca3af;
+  margin: 0;
+}
+
+/**
+ * RESPONSIVE: Adaptación para móviles
+ */
+@media (max-width: 640px) {
+  .task-list-container {
+    padding: 1rem;
+  }
+
+  .task-list-title {
+    font-size: 1.5rem;
+  }
+
+  .empty-state {
+    padding: 3rem 1.5rem;
+  }
+
+  .empty-state-icon {
+    font-size: 3rem;
+  }
+}

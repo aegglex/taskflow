@@ -1,0 +1,185 @@
+<!--
+  TEMPLATE: TaskForm
+
+  Este es un formulario REACTIVO (Reactive Form)
+  - Los datos fluyen del componente al template (y viceversa)
+  - Las validaciones están en el componente TypeScript
+-->
+
+<!--
+  Contenedor principal
+-->
+<div class="form-container">
+
+  <!--
+    Título de la sección
+  -->
+  <h2 class="form-title">Crear Nueva Tarea</h2>
+
+  <!--
+    <form> - Elemento HTML del formulario
+
+    [formGroup]="formularioTarea"
+    → Vincula este <form> con el FormGroup del componente
+    → Property binding (por eso lleva [])
+    → Todos los campos dentro de este form estarán conectados al FormGroup
+
+    (ngSubmit)="alEnviar()"
+    → Escucha el evento submit del formulario
+    → Event binding (por eso lleva ())
+    → Se dispara cuando:
+      1. El usuario hace clic en un botón type="submit"
+      2. El usuario presiona Enter en un campo del formulario
+
+    Flujo:
+    Usuario llena campos → Presiona Enter o clic en "Crear" →
+    (ngSubmit) se dispara → alEnviar() se ejecuta →
+    Validaciones → Crear tarea → Limpiar formulario
+  -->
+  <form [formGroup]="formularioTarea" (ngSubmit)="alEnviar()" class="task-form">
+
+    <!--
+      ===== CAMPO: TÍTULO =====
+    -->
+    <div class="form-group">
+      <!--
+        <label> - Etiqueta del campo
+        for="titulo" → Conecta esta etiqueta con el input que tiene id="titulo"
+        Cuando haces clic en la etiqueta, el input recibe el foco
+      -->
+      <label for="titulo" class="form-label">
+        Título <span class="required">*</span>
+      </label>
+
+      <!--
+        <input> - Campo de entrada de texto
+
+        type="text" → Input de tipo texto
+        id="titulo" → Identificador único (para el label)
+        formControlName="titulo" → Vincula este input con el FormControl 'titulo'
+        [class]="..." → Binding de clases CSS dinámico
+          - 'form-input': clase base (siempre)
+          - 'form-input-error': se agrega solo si esInvalido('titulo') es true
+
+        ¿Qué es formControlName?
+        - Conecta este input con un FormControl específico del FormGroup
+        - Angular automáticamente sincroniza el valor del input con el FormControl
+        - Bidireccional: cambios en el input actualizan el control, y viceversa
+      -->
+      <input
+        type="text"
+        id="titulo"
+        formControlName="titulo"
+        [class]="'form-input' + (esInvalido('titulo') ? ' form-input-error' : '')"
+        placeholder="Ej: Comprar pan"
+      />
+
+      <!--
+        Mensaje de error (solo se muestra si hay error)
+
+        @if (obtenerError('titulo'))
+        → Solo muestra el <span> si obtenerError('titulo') retorna un string no vacío
+        → Control flow nativo (@if)
+
+        {{ obtenerError('titulo') }}
+        → Interpolación: muestra el mensaje de error
+      -->
+      @if (obtenerError('titulo')) {
+        <span class="form-error">{{ obtenerError('titulo') }}</span>
+      }
+    </div>
+
+    <!--
+      ===== CAMPO: DESCRIPCIÓN =====
+    -->
+    <div class="form-group">
+      <label for="descripcion" class="form-label">
+        Descripción <span class="optional">(opcional)</span>
+      </label>
+
+      <!--
+        <textarea> - Campo de texto multilínea
+
+        Similar al input, pero permite escribir varias líneas
+        rows="3" → Altura inicial de 3 líneas
+      -->
+      <textarea
+        id="descripcion"
+        formControlName="descripcion"
+        [class]="'form-input' + (esInvalido('descripcion') ? ' form-input-error' : '')"
+        placeholder="Ej: En la panadería de la esquina"
+        rows="3"
+      ></textarea>
+
+      @if (obtenerError('descripcion')) {
+        <span class="form-error">{{ obtenerError('descripcion') }}</span>
+      }
+    </div>
+
+    <!--
+      ===== CAMPO: PRIORIDAD =====
+    -->
+    <div class="form-group">
+      <label for="prioridad" class="form-label">
+        Prioridad <span class="required">*</span>
+      </label>
+
+      <!--
+        <select> - Lista desplegable
+
+        formControlName="prioridad" → Vincula con el FormControl 'prioridad'
+
+        <option> - Cada opción del select
+        value="low" → Valor que se guarda cuando seleccionas esta opción
+        Si el usuario selecciona "Baja", el FormControl tendrá valor 'low'
+      -->
+      <select
+        id="prioridad"
+        formControlName="prioridad"
+        class="form-select"
+      >
+        <option value="low">Baja</option>
+        <option value="medium">Media</option>
+        <option value="high">Alta</option>
+      </select>
+
+      @if (obtenerError('prioridad')) {
+        <span class="form-error">{{ obtenerError('prioridad') }}</span>
+      }
+    </div>
+
+    <!--
+      ===== BOTÓN DE SUBMIT =====
+    -->
+    <div class="form-actions">
+      <!--
+        <button> - Botón para enviar el formulario
+
+        type="submit" → Tipo submit
+        → Cuando haces clic, se dispara el evento (ngSubmit) del <form>
+
+        [disabled]="!formularioTarea.valid"
+        → Property binding para deshabilitar el botón
+        → El botón está deshabilitado si el formulario NO es válido
+        → ! invierte el valor (valid → invalid)
+        → Si el formulario es inválido, el botón está deshabilitado
+
+        [class]="..." → Clases dinámicas
+        → 'btn-submit-disabled' se agrega si el formulario NO es válido
+
+        ¿Por qué deshabilitar?
+        - Previene que el usuario envíe un formulario inválido
+        - Feedback visual: el botón se ve gris cuando está deshabilitado
+      -->
+      <button
+        type="submit"
+        [disabled]="!formularioTarea.valid"
+        [class]="'btn-submit' + (!formularioTarea.valid ? ' btn-submit-disabled' : '')"
+      >
+        ✅ Crear Tarea
+      </button>
+    </div>
+
+  </form>
+
+</div>

@@ -36,7 +36,9 @@
     "@angular/build": "^21.1.4",
     "@angular/cli": "^21.1.4",
     "@angular/compiler-cli": "^21.1.0",
+    "@rollup/rollup-win32-x64-msvc": "^4.57.1",
     "jsdom": "^27.1.0",
+    "rollup": "^4.57.1",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   }
