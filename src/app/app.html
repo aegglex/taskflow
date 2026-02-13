@@ -1,88 +1,159 @@
-<!--
-  TEMPLATE PRINCIPAL: App
+<!-- ===== HEADER ===== -->
+<header class="app-header">
+  <button
+    type="button"
+    class="drawer-toggle"
+    (click)="alternarDrawer()"
+    aria-label="Abrir menú de filtros">
+    <span class="material-symbols-outlined filled">side_navigation</span>
+  </button>
+  <h1 class="app-title">TaskFlow</h1>
+</header>
 
-  Este es el componente raíz que ensambla toda la aplicación
-  - task-form: Formulario para crear tareas
-  - task-filters: Estadísticas y filtros
-  - task-list: Lista de tareas filtradas
--->
+<!-- ===== OVERLAY (cuando drawer está abierto) ===== -->
+@if (drawerAbierto()) {
+  <div class="drawer-overlay" (click)="cerrarDrawer()"></div>
+}
 
-<!--
-  Contenedor principal de la aplicación
--->
-<div class="app-container">
+<!-- ===== DRAWER ===== -->
+<nav [class]="'drawer' + (drawerAbierto() ? ' drawer-open' : '')" aria-label="Filtros de tareas">
+  <div class="drawer-header">
+    <h2 class="drawer-logo">TaskFlow</h2>
+    <p class="drawer-subtitle">Gestor de tareas</p>
+  </div>
 
-  <!--
-    Header - Encabezado de la aplicación
-  -->
-  <header class="app-header">
-    <h1 class="app-title">✅ TaskFlow</h1>
-    <p class="app-subtitle">Gestiona tus tareas de forma eficiente</p>
-  </header>
+  <div class="drawer-divider"></div>
 
-  <!--
-    Main - Contenido principal
-  -->
-  <main class="app-main">
-
-    <!--
-      FORMULARIO: Crear tareas
-
-      <app-task-form>
-      - Componente standalone que no necesita inputs ni outputs
-      - Se comunica directamente con el servicio
-      - Cuando el usuario crea una tarea, el servicio actualiza el signal
-      - Automáticamente task-list se re-renderiza con la nueva tarea
-    -->
-    <app-task-form></app-task-form>
-
-    <!--
-      FILTROS Y ESTADÍSTICAS
-
-      <app-task-filters>
-      - Muestra estadísticas (total, completadas, pendientes)
-      - Muestra botones para filtrar
-
-      (alCambiarFiltro)="alCambiarFiltro($event)"
-      - OUTPUT: Escucha cuando el usuario cambia el filtro
-      - $event contiene el nuevo filtro ('all', 'completed', 'pending')
-      - Ejecuta el método alCambiarFiltro() que actualiza filtroActual
-      - Automáticamente tareasFiltradas se recalcula
-    -->
+  <div class="drawer-section">
+    <h3 class="drawer-section-title">Filtrar tareas</h3>
     <app-task-filters (alCambiarFiltro)="alCambiarFiltro($event)"></app-task-filters>
+  </div>
+</nav>
 
-    <!--
-      LISTA DE TAREAS FILTRADAS
+<!-- ===== ÁREA PRINCIPAL ===== -->
+<main class="main-content">
 
-      [tareasInput]="tareasFiltradas()"
-      → INPUT: Le pasamos las tareas filtradas al componente hijo
-      → tareasInput es un input opcional en task-list
-      → tareasFiltradas() es un computed signal del App component
+  <!-- Dashboard de métricas (solo en vista "Todas") -->
+  @if (filtroActual() === 'all') {
+    <section class="dashboard">
 
-      ¿Cómo funciona el filtro?
-      1. Usuario hace clic en "Completadas" en task-filters
-      2. task-filters emite (alCambiarFiltro) con 'completed'
-      3. App.alCambiarFiltro() actualiza filtroActual.set('completed')
-      4. tareasFiltradas (computed) se recalcula automáticamente
-      5. servicioTareas.obtenerTareasPorEstado('completed') retorna solo completadas
-      6. task-list recibe las tareas filtradas vía [tareasInput]
-      7. El @for en task-list itera solo sobre las tareas filtradas
-      8. La vista se actualiza mostrando solo las tareas completadas ✅
+      <!-- Barra porcentual partida -->
+      <div class="split-bar" role="progressbar" aria-label="Progreso de tareas">
+        @if (totalTareas() > 0) {
+          <div
+            class="split-bar-segment segment-completed"
+            [style.width.%]="porcentajeCompletadas()">
+          </div>
+          <div
+            class="split-bar-segment segment-pending"
+            [style.width.%]="porcentajePendientes()">
+          </div>
+        } @else {
+          <div class="split-bar-segment segment-empty" style="width: 100%"></div>
+        }
+      </div>
 
-      Reactividad completa:
-      - Cuando cambias el filtro → tareasFiltradas se recalcula
-      - Cuando creas/eliminas/completas una tarea → tareasFiltradas se recalcula
-      - task-list se re-renderiza automáticamente con los cambios
-    -->
+      <!-- Leyenda con puntos de color -->
+      <div class="bar-legend">
+        <span class="legend-item">
+          <span class="legend-dot dot-completed"></span>
+          Completadas
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot dot-pending"></span>
+          Pendientes
+        </span>
+      </div>
+
+      <!-- Métricas numéricas -->
+      <div class="metrics-row">
+        <div class="metric-block">
+          <span class="metric-label">Completadas</span>
+          <span class="metric-number">{{ tareasCompletadas() }}</span>
+        </div>
+        <div class="metric-block">
+          <span class="metric-label">Pendientes</span>
+          <span class="metric-number">{{ tareasPendientes() }}</span>
+        </div>
+        <div class="metric-block">
+          <span class="metric-label">Total</span>
+          <span class="metric-number">{{ totalTareas() }}</span>
+        </div>
+      </div>
+
+    </section>
+  }
+
+  <!-- Lista de tareas -->
+  <section class="task-section">
     <app-task-list [tareasInput]="tareasFiltradas()"></app-task-list>
+  </section>
 
-  </main>
-
-  <!--
-    Footer - Pie de página
-  -->
+  <!-- Footer -->
   <footer class="app-footer">
-    <p>Hecho con Angular 21 y ❤️</p>
+    <p>Hecho con Angular 21</p>
   </footer>
 
-</div>
+</main>
+
+<!-- ===== BARRA DE ESTADO INFERIOR (solo en vistas filtradas) ===== -->
+@if (filtroActual() !== 'all' && tareasFiltradas().length > 0) {
+  <footer class="status-bar">
+    <div class="status-legend">
+      <span class="legend-item">
+        <span class="legend-dot dot-high"></span>
+        Alta
+      </span>
+      <span class="legend-item">
+        <span class="legend-dot dot-medium"></span>
+        Media
+      </span>
+      <span class="legend-item">
+        <span class="legend-dot dot-low"></span>
+        Baja
+      </span>
+    </div>
+    <div class="priority-bar" role="progressbar" aria-label="Distribución por prioridad">
+      <div
+        class="priority-bar-segment segment-high"
+        [style.width.%]="porcentajeAlta()">
+      </div>
+      <div
+        class="priority-bar-segment segment-medium"
+        [style.width.%]="porcentajeMedia()">
+      </div>
+      <div
+        class="priority-bar-segment segment-low"
+        [style.width.%]="porcentajeBaja()">
+      </div>
+    </div>
+  </footer>
+}
+
+<!-- ===== FAB (Botón flotante para crear tarea) ===== -->
+<button
+  type="button"
+  class="fab"
+  (click)="abrirModal()"
+  aria-label="Crear nueva tarea">
+  <span class="material-symbols-outlined filled">add</span>
+</button>
+
+<!-- ===== MODAL para crear tarea ===== -->
+@if (modalAbierto()) {
+  <div class="modal-overlay" (click)="cerrarModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">Nueva tarea</h2>
+        <button
+          type="button"
+          class="modal-close"
+          (click)="cerrarModal()"
+          aria-label="Cerrar modal">
+          <span class="material-symbols-outlined filled">close</span>
+        </button>
+      </div>
+      <app-task-form (tareaCreada)="cerrarModal()"></app-task-form>
+    </div>
+  </div>
+}

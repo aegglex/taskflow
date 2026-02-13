@@ -13,7 +13,7 @@
  * - Validators (validaciones)
  */
 
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { ServicioTareas } from '../../services/task.services';
 
@@ -39,6 +39,14 @@ export class TaskForm {
    * Inyectamos el servicio para poder crear tareas
    */
   private servicioTareas = inject(ServicioTareas);
+
+  // ============ OUTPUTS ============
+
+  /**
+   * tareaCreada - Se emite cuando se crea una tarea exitosamente.
+   * El componente padre (App) escucha este evento para cerrar el modal.
+   */
+  tareaCreada = output<void>();
 
   // ============ REACTIVE FORM ============
 
@@ -146,6 +154,9 @@ export class TaskForm {
         descripcion: '',
         prioridad: 'medium' // Valor por defecto
       });
+
+      // Notificar al padre que se creó la tarea (para cerrar el modal)
+      this.tareaCreada.emit();
     } else {
       // Si el formulario NO es válido, marcar todos los campos como "touched"
       // Esto hace que se muestren los errores de validación

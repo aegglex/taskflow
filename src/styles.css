@@ -1,1 +1,61 @@
-/* You can add global styles to this file, and also import other style files */
+/**
+ * ESTILOS GLOBALES - TaskFlow
+ *
+ * Variables CSS con la paleta de colores del proyecto
+ * y reset básico para toda la aplicación
+ */
+
+:root {
+  /* Paleta verde - Redwood Secuoya */
+  --color-primary: #97BF04;
+  --color-primary-hover: #6E8C03;
+  --color-primary-dark: #465902;
+  --color-primary-darker: #324001;
+  --color-primary-darkest: #222601;
+
+  /* Fondos */
+  --bg-main: #f5f5f0;
+  --bg-card: #ffffff;
+  --bg-drawer: #324001;
+
+  /* Textos */
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --text-light: #ffffff;
+  --text-sidebar: rgba(255, 255, 255, 0.85);
+
+  /* Bordes y sombras */
+  --border-color: #e5e7eb;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+  /* Estado */
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-warning: #f59e0b;
+
+  /* Prioridades */
+  --color-priority-high: #ef4444;
+  --color-priority-medium: #6E8C03;
+  --color-priority-low: #97BF04;
+
+  /* Layout */
+  --drawer-width: 280px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+}

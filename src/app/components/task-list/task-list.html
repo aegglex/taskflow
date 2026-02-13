@@ -1,104 +1,20 @@
-<!--
-  TEMPLATE: TaskList
-
-  Este template muestra una lista de tareas usando el control flow @for
-  Para cada tarea, crea un componente <app-task-item>
--->
-
-<!--
-  Contenedor principal de la lista
--->
+<!-- Lista de tareas -->
 <div class="task-list-container">
 
-  <!--
-    Título de la sección
-  -->
   <h2 class="task-list-title">Mis Tareas</h2>
 
-  <!--
-    @for - Control flow nativo de Angular para iterar sobre arrays
-
-    Sintaxis:
-    @for (elemento of array(); track identificadorUnico) {
-      // HTML a repetir por cada elemento
-    }
-
-    Explicación:
-    - tarea: Variable temporal que representa cada elemento del array
-    - tareas(): Llama al signal para obtener el array de tareas
-    - track tarea.id: Le dice a Angular cómo identificar cada elemento
-      → Esto es CRUCIAL para el rendimiento
-      → Angular usa el ID para saber qué elementos cambiaron/se agregaron/eliminaron
-
-    ¿Por qué "track tarea.id"?
-    - Sin track: Angular elimina y recrea TODO el DOM cuando cambia algo (lento)
-    - Con track: Angular solo actualiza los elementos que realmente cambiaron (rápido)
-
-    Analogía:
-    - Es como una lista de estudiantes con carnets
-    - Si un estudiante cambia de asiento, no necesitas rehacer TODA la lista
-    - Solo actualizas ese estudiante porque lo identificas por su carnet (ID)
-
-    @empty - Se muestra cuando el array está vacío
-    - Solo se muestra si tareas().length === 0
-  -->
   @for (tarea of tareas(); track tarea.id) {
-
-    <!--
-      <app-task-item> - Componente hijo que muestra UNA tarea
-
-      [tarea]="tarea"
-      → INPUT: Le pasamos la tarea actual al hijo
-      → Es un property binding (por eso lleva [])
-      → "tarea" (izquierda) = nombre del input en TaskItem
-      → tarea (derecha) = variable del @for
-
-      (alEliminar)="eliminarTarea($event)"
-      → OUTPUT: Escuchamos el evento alEliminar del hijo
-      → Es un event binding (por eso lleva ())
-      → $event contiene el valor emitido (el ID de la tarea)
-      → Cuando el hijo emite, se ejecuta eliminarTarea() con ese ID
-
-      (alAlternarCompletada)="alternarCompletada($event)"
-      → OUTPUT: Escuchamos el evento alAlternarCompletada
-      → Mismo concepto que arriba
-      → $event contiene el ID de la tarea
-
-      Flujo de comunicación:
-      1. Este componente le PASA una tarea al hijo [tarea]
-      2. El hijo la MUESTRA
-      3. El usuario hace clic en "Eliminar"
-      4. El hijo EMITE un evento (alEliminar) con el ID
-      5. Este componente ESCUCHA ese evento
-      6. Se ejecuta eliminarTarea($event) donde $event = el ID
-      7. Llamamos al servicio para eliminar
-      8. El signal se actualiza
-      9. El @for se re-renderiza mostrando la lista actualizada
-    -->
     <app-task-item
       [tarea]="tarea"
       (alEliminar)="eliminarTarea($event)"
       (alAlternarCompletada)="alternarCompletada($event)">
     </app-task-item>
-
   } @empty {
-
-    <!--
-      Mensaje cuando NO hay tareas
-
-      @empty es parte del @for
-      Solo se muestra si tareas() es un array vacío []
-
-      ¿Cuándo se muestra?
-      - Cuando el usuario recién abre la app por primera vez
-      - Cuando el usuario elimina todas las tareas
-    -->
     <div class="empty-state">
       <p class="empty-state-icon">📝</p>
       <p class="empty-state-text">No hay tareas todavía</p>
-      <p class="empty-state-hint">¡Crea tu primera tarea para empezar!</p>
+      <p class="empty-state-hint">Crea tu primera tarea desde la barra lateral</p>
     </div>
-
   }
 
 </div>

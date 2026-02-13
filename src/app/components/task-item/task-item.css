@@ -1,204 +1,115 @@
 /**
  * ESTILOS: TaskItem
- *
- * Estos estilos son ENCAPSULADOS - solo afectan a este componente
- * No se "escapan" a otros componentes
+ * Tarjeta individual de tarea con colores de la paleta verde.
  */
 
-/**
- * Contenedor principal de la tarjeta
- *
- * display: flex → Los elementos hijos se alinean horizontalmente
- * align-items: flex-start → Los elementos se alinean arriba
- * gap: 1rem → Espacio entre elementos (checkbox, contenido, botón)
- * padding: 1rem → Espacio interno
- * border-radius: 8px → Esquinas redondeadas
- * box-shadow → Sombra para efecto de "elevación"
- * transition → Animación suave cuando cambian las propiedades
- */
 .task-item {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
   padding: 1rem;
-  background-color: white;
+  background-color: var(--bg-card);
   border-radius: 8px;
-  border-left: 4px solid #ccc; /* Borde izquierdo (cambiará según prioridad) */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease; /* Animación suave */
+  border-left: 4px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
   margin-bottom: 0.75rem;
 }
 
-/**
- * Hover effect - cuando pasas el mouse por encima
- *
- * :hover es un "pseudo-selector" - se aplica cuando el mouse está encima
- */
 .task-item:hover {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Sombra más grande */
-  transform: translateY(-2px); /* Se eleva un poco */
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
-/**
- * Estilos según PRIORIDAD
- *
- * Cambia el color del borde izquierdo según la prioridad:
- * - HIGH (alta): Rojo
- * - MEDIUM (media): Naranja/Amarillo
- * - LOW (baja): Verde
- */
+/* Prioridades */
 .task-item.priority-high {
-  border-left-color: #ef4444; /* Rojo */
+  border-left-color: var(--color-danger);
 }
 
 .task-item.priority-medium {
-  border-left-color: #f59e0b; /* Naranja */
+  border-left-color: var(--color-primary-hover);
 }
 
 .task-item.priority-low {
-  border-left-color: #10b981; /* Verde */
+  border-left-color: var(--color-primary);
 }
 
-/**
- * Estilo cuando la tarea está COMPLETADA
- *
- * opacity: 0.6 → Hace la tarjeta semi-transparente
- * background-color: #f3f4f6 → Fondo gris claro
- */
+/* Tarea completada */
 .task-item.completed {
   opacity: 0.6;
-  background-color: #f3f4f6;
+  background-color: #f9fafb;
 }
 
-/**
- * Checkbox (la casilla de verificación)
- *
- * margin-top: 0.25rem → Pequeño margen arriba para alinearlo con el título
- * cursor: pointer → Manito cuando pasas el mouse (indica que es clickeable)
- * width/height → Tamaño del checkbox
- * flex-shrink: 0 → No se encoge si falta espacio
- */
 .task-checkbox {
   margin-top: 0.25rem;
   cursor: pointer;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0; /* No se encoge */
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
 }
 
-/**
- * Contenedor del contenido (título, descripción, fecha)
- *
- * flex: 1 → Ocupa todo el espacio disponible
- * min-width: 0 → Permite que el texto se trunque si es necesario
- */
 .task-content {
   flex: 1;
   min-width: 0;
 }
 
-/**
- * Título de la tarea
- *
- * margin: 0 0 0.5rem 0 → Margen solo abajo
- * font-size: 1.125rem → Tamaño de fuente un poco más grande
- * font-weight: 600 → Semi-negrita
- * color: #1f2937 → Gris oscuro
- * word-break: break-word → Parte palabras largas si es necesario
- */
 .task-title {
   margin: 0 0 0.5rem 0;
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--text-primary);
   word-break: break-word;
 }
 
-/**
- * Título tachado cuando la tarea está completada
- *
- * .completed .task-title → Selector combinado
- * - Aplica el estilo al .task-title SOLO cuando está dentro de .completed
- * text-decoration: line-through → Línea atravesando el texto
- */
 .completed .task-title {
   text-decoration: line-through;
-  color: #6b7280; /* Gris más claro */
+  color: var(--text-muted);
 }
 
-/**
- * Descripción de la tarea
- */
 .task-description {
   margin: 0 0 0.5rem 0;
-  font-size: 0.875rem; /* Un poco más pequeña */
-  color: #4b5563; /* Gris medio */
-  line-height: 1.5; /* Altura de línea para mejor legibilidad */
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
 }
 
-/**
- * Fecha de creación
- */
 .task-date {
   display: block;
-  font-size: 0.75rem; /* Pequeña */
-  color: #9ca3af; /* Gris claro */
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
-/**
- * Botón de eliminar
- *
- * padding: 0.5rem 1rem → Espacio interno (arriba/abajo, izquierda/derecha)
- * background-color: #ef4444 → Rojo
- * color: white → Texto blanco
- * border: none → Sin borde
- * border-radius: 6px → Esquinas redondeadas
- * cursor: pointer → Manita al pasar el mouse
- * font-size: 0.875rem → Tamaño mediano
- * transition → Animación suave
- * flex-shrink: 0 → No se encoge
- */
 .task-delete-btn {
-  padding: 0.5rem 1rem;
-  background-color: #ef4444;
+  padding: 0.4rem 0.75rem;
+  background-color: var(--color-danger);
   color: white;
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 500;
   transition: background-color 0.2s ease;
   flex-shrink: 0;
-  white-space: nowrap; /* El texto no se parte en varias líneas */
+  white-space: nowrap;
 }
 
-/**
- * Hover del botón - cuando pasas el mouse por encima
- */
 .task-delete-btn:hover {
-  background-color: #dc2626; /* Rojo más oscuro */
+  background-color: var(--color-danger-hover);
 }
 
-/**
- * Active del botón - cuando lo estás presionando
- */
 .task-delete-btn:active {
-  transform: scale(0.95); /* Se hace un poquito más pequeño */
+  transform: scale(0.95);
 }
 
-/**
- * RESPONSIVE: Adaptación para pantallas pequeñas
- *
- * @media (max-width: 640px) → Solo se aplica si la pantalla es menor a 640px
- * - En móviles, cambiamos el layout a vertical (flex-direction: column)
- */
+/* RESPONSIVE */
 @media (max-width: 640px) {
   .task-item {
-    flex-direction: column; /* Apila verticalmente en móviles */
+    flex-direction: column;
     gap: 0.75rem;
   }
 
   .task-delete-btn {
-    width: 100%; /* El botón ocupa todo el ancho */
+    width: 100%;
   }
 }

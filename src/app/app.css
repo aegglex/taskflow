@@ -1,81 +1,439 @@
 /**
- * ESTILOS PRINCIPALES: App
- *
- * Estilos globales de la aplicación
+ * ESTILOS: App Layout
+ * Header + Drawer deslizable + Área principal + FAB + Modal + Status Bar
  */
 
-/**
- * Contenedor principal
- */
-.app-container {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 2rem 1rem;
+/* ===== HEADER ===== */
+
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  z-index: 50;
 }
 
-/**
- * Header - Encabezado
- */
-.app-header {
-  text-align: center;
-  margin-bottom: 3rem;
-  color: white;
+.drawer-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease;
+}
+
+.drawer-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.drawer-toggle .material-icons {
+  font-size: 24px;
 }
 
 .app-title {
-  font-size: 3rem;
-  font-weight: 800;
-  margin: 0 0 0.5rem 0;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-.app-subtitle {
   font-size: 1.25rem;
+  font-weight: 700;
   margin: 0;
-  opacity: 0.9;
+  color: var(--color-primary-darker);
 }
 
-/**
- * Main - Contenido principal
- */
-.app-main {
-  max-width: 1200px;
+/* ===== DRAWER ===== */
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--drawer-width);
+  height: 100vh;
+  background-color: var(--bg-drawer);
+  color: var(--text-light);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+.drawer-open {
+  transform: translateX(0);
+}
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 150;
+}
+
+.drawer-header {
+  text-align: center;
+  padding: 1rem 0 1.5rem 0;
+}
+
+.drawer-logo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.drawer-subtitle {
+  font-size: 0.8rem;
+  margin: 0.25rem 0 0 0;
+  color: var(--text-sidebar);
+}
+
+.drawer-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+  margin: 0.75rem 0;
+}
+
+.drawer-section {
+  padding: 0.5rem 0;
+}
+
+.drawer-section-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 0 0.75rem 0;
+}
+
+/* ===== ÁREA PRINCIPAL ===== */
+
+.main-content {
+  padding: 2rem 1.5rem;
+  padding-top: calc(56px + 1.5rem);
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  max-width: 900px;
   margin: 0 auto;
 }
 
-/**
- * Footer - Pie de página
- */
+/* ===== DASHBOARD ===== */
+
+.dashboard {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Barra porcentual partida */
+
+.split-bar {
+  display: flex;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background-color: var(--border-color);
+}
+
+.split-bar-segment {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.segment-completed {
+  background-color: var(--color-primary-hover);
+}
+
+.segment-pending {
+  background-color: var(--color-warning);
+}
+
+.segment-empty {
+  background-color: var(--border-color);
+}
+
+/* Leyenda con puntos de color */
+
+.bar-legend {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-completed {
+  background-color: var(--color-primary-hover);
+}
+
+.dot-pending {
+  background-color: var(--color-warning);
+}
+
+.dot-high {
+  background-color: var(--color-priority-high);
+}
+
+.dot-medium {
+  background-color: var(--color-priority-medium);
+}
+
+.dot-low {
+  background-color: var(--color-priority-low);
+}
+
+/* Métricas numéricas */
+
+.metrics-row {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.25rem;
+}
+
+.metric-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.metric-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.metric-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+/* ===== SECCIÓN DE TAREAS ===== */
+
+.task-section {
+  margin-bottom: 2rem;
+}
+
+/* ===== FOOTER ===== */
+
 .app-footer {
   text-align: center;
-  margin-top: 3rem;
   padding: 2rem 0;
-  color: white;
-  opacity: 0.8;
+  color: var(--text-muted);
 }
 
 .app-footer p {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
 }
 
-/**
- * RESPONSIVE: Adaptación para móviles
- */
+/* ===== BARRA DE ESTADO INFERIOR ===== */
+
+.status-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.6rem 1.5rem;
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  z-index: 40;
+}
+
+.status-legend {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.priority-bar {
+  flex: 1;
+  display: flex;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background-color: var(--border-color);
+}
+
+.priority-bar-segment {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.segment-high {
+  background-color: var(--color-priority-high);
+}
+
+.segment-medium {
+  background-color: var(--color-priority-medium);
+}
+
+.segment-low {
+  background-color: var(--color-priority-low);
+}
+
+/* ===== FAB ===== */
+
+.fab {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--text-light);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  z-index: 60;
+}
+
+.fab:hover {
+  background-color: var(--color-primary-hover);
+  transform: scale(1.05);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+.fab .material-icons {
+  font-size: 28px;
+}
+
+/* ===== MODAL ===== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 1rem;
+}
+
+.modal-content {
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: modalEnter 0.2s ease;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-close:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: var(--text-primary);
+}
+
+/* ===== RESPONSIVE ===== */
+
 @media (max-width: 640px) {
-  .app-container {
-    padding: 1rem 0.5rem;
+  .main-content {
+    padding: 1rem;
+    padding-top: calc(56px + 1rem);
   }
 
-  .app-title {
-    font-size: 2rem;
+  .dashboard {
+    padding: 1rem;
   }
 
-  .app-subtitle {
-    font-size: 1rem;
+  .metrics-row {
+    gap: 1rem;
   }
 
-  .app-header {
-    margin-bottom: 2rem;
+  .metric-number {
+    font-size: 1.5rem;
+  }
+
+  .status-bar {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .fab {
+    bottom: 4.5rem;
   }
 }

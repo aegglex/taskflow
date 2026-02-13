@@ -1,116 +1,23 @@
-<!--
-  TEMPLATE: TaskFilters
+<!-- Botones de filtro verticales (para sidebar) -->
+<div class="filter-buttons">
+  <button
+    type="button"
+    (click)="cambiarFiltro('all')"
+    [class]="'filter-btn' + (esFiltroActivo('all') ? ' filter-btn-active' : '')">
+    📋 Todas
+  </button>
 
-  Este componente muestra:
-  1. Estadísticas de las tareas
-  2. Botones para filtrar
--->
+  <button
+    type="button"
+    (click)="cambiarFiltro('completed')"
+    [class]="'filter-btn' + (esFiltroActivo('completed') ? ' filter-btn-active' : '')">
+    ✅ Completadas
+  </button>
 
-<!--
-  Contenedor principal
--->
-<div class="filters-container">
-
-  <!--
-    ===== SECCIÓN: ESTADÍSTICAS =====
-  -->
-  <div class="stats-section">
-    <h3 class="stats-title">Estadísticas</h3>
-
-    <div class="stats-grid">
-      <!--
-        Tarjeta de estadística: Total
-
-        {{ totalTareas() }}
-        → Llama al computed signal para obtener el total
-        → Se actualiza automáticamente cuando agregas/eliminas tareas
-      -->
-      <div class="stat-card stat-total">
-        <div class="stat-icon">📊</div>
-        <div class="stat-content">
-          <div class="stat-value">{{ totalTareas() }}</div>
-          <div class="stat-label">Total</div>
-        </div>
-      </div>
-
-      <!--
-        Tarjeta de estadística: Completadas
-      -->
-      <div class="stat-card stat-completed">
-        <div class="stat-icon">✅</div>
-        <div class="stat-content">
-          <div class="stat-value">{{ tareasCompletadas() }}</div>
-          <div class="stat-label">Completadas</div>
-        </div>
-      </div>
-
-      <!--
-        Tarjeta de estadística: Pendientes
-      -->
-      <div class="stat-card stat-pending">
-        <div class="stat-icon">⏳</div>
-        <div class="stat-content">
-          <div class="stat-value">{{ tareasPendientes() }}</div>
-          <div class="stat-label">Pendientes</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!--
-    ===== SECCIÓN: FILTROS =====
-  -->
-  <div class="filter-section">
-    <h3 class="filter-title">Filtrar tareas</h3>
-
-    <!--
-      Grupo de botones de filtro
-
-      Cada botón:
-      - (click): Llama a cambiarFiltro() con el filtro correspondiente
-      - [class]: Aplica clases dinámicamente
-        - 'filter-btn': clase base (siempre)
-        - 'filter-btn-active': se agrega si esFiltroActivo() retorna true
-
-      ¿Cómo funciona?
-      1. Usuario hace clic en "Completadas"
-      2. Se ejecuta cambiarFiltro('completed')
-      3. filtroActivo.set('completed')
-      4. alCambiarFiltro.emit('completed')
-      5. El botón obtiene la clase 'filter-btn-active' (se ve diferente)
-      6. El padre recibe el evento y filtra las tareas
-    -->
-    <div class="filter-buttons">
-      <!--
-        Botón: Todas
-      -->
-      <button
-        type="button"
-        (click)="cambiarFiltro('all')"
-        [class]="'filter-btn' + (esFiltroActivo('all') ? ' filter-btn-active' : '')">
-        📋 Todas
-      </button>
-
-      <!--
-        Botón: Completadas
-      -->
-      <button
-        type="button"
-        (click)="cambiarFiltro('completed')"
-        [class]="'filter-btn' + (esFiltroActivo('completed') ? ' filter-btn-active' : '')">
-        ✅ Completadas
-      </button>
-
-      <!--
-        Botón: Pendientes
-      -->
-      <button
-        type="button"
-        (click)="cambiarFiltro('pending')"
-        [class]="'filter-btn' + (esFiltroActivo('pending') ? ' filter-btn-active' : '')">
-        ⏳ Pendientes
-      </button>
-    </div>
-  </div>
-
+  <button
+    type="button"
+    (click)="cambiarFiltro('pending')"
+    [class]="'filter-btn' + (esFiltroActivo('pending') ? ' filter-btn-active' : '')">
+    ⏳ Pendientes
+  </button>
 </div>

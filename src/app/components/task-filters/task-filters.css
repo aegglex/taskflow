@@ -1,260 +1,42 @@
 /**
- * ESTILOS: TaskFilters
- *
- * Estilos para estadísticas y filtros de tareas
+ * ESTILOS: TaskFilters (sidebar)
+ * Botones de filtro verticales adaptados para la barra lateral.
  */
 
-/**
- * Contenedor principal
- */
-.filters-container {
-  max-width: 800px;
-  margin: 0 auto 2rem auto;
-  padding: 0 2rem;
-}
-
-/**
- * ===== SECCIÓN: ESTADÍSTICAS =====
- */
-
-.stats-section {
-  margin-bottom: 2rem;
-}
-
-.stats-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin: 0 0 1rem 0;
-  color: #1f2937;
-}
-
-/**
- * Grid de estadísticas
- *
- * display: grid → Layout de cuadrícula
- * grid-template-columns: repeat(3, 1fr) → 3 columnas iguales
- * gap: 1rem → Espacio entre tarjetas
- */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-/**
- * Tarjeta de estadística individual
- *
- * display: flex → Los elementos se alinean horizontalmente
- * align-items: center → Centra verticalmente
- * gap: 1rem → Espacio entre icono y contenido
- * padding: 1.25rem → Espacio interno
- * background-color: white → Fondo blanco
- * border-radius: 12px → Esquinas redondeadas
- * box-shadow → Sombra suave
- */
-.stat-card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.25rem;
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-/**
- * Hover en las tarjetas
- */
-.stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-/**
- * Iconos de estadísticas
- */
-.stat-icon {
-  font-size: 2rem;
-  line-height: 1;
-}
-
-/**
- * Contenido de la estadística (número + label)
- */
-.stat-content {
-  flex: 1;
-}
-
-/**
- * Valor numérico
- */
-.stat-value {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-  margin-bottom: 0.25rem;
-}
-
-/**
- * Etiqueta (Total, Completadas, Pendientes)
- */
-.stat-label {
-  font-size: 0.875rem;
-  color: #6b7280;
-  font-weight: 500;
-}
-
-/**
- * Colores según tipo de estadística
- */
-.stat-total .stat-value {
-  color: #3b82f6; /* Azul */
-}
-
-.stat-completed .stat-value {
-  color: #10b981; /* Verde */
-}
-
-.stat-pending .stat-value {
-  color: #f59e0b; /* Naranja */
-}
-
-/**
- * ===== SECCIÓN: FILTROS =====
- */
-
-.filter-section {
-  margin-bottom: 2rem;
-}
-
-.filter-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin: 0 0 1rem 0;
-  color: #1f2937;
-}
-
-/**
- * Grupo de botones de filtro
- *
- * display: flex → Los botones se alinean horizontalmente
- * gap: 0.75rem → Espacio entre botones
- * flex-wrap: wrap → Los botones se envuelven en múltiples líneas si es necesario
- */
 .filter-buttons {
   display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-/**
- * Botón de filtro
- *
- * padding: 0.75rem 1.5rem → Espacio interno
- * background-color: white → Fondo blanco
- * color: #374151 → Texto gris oscuro
- * border: 2px solid #e5e7eb → Borde gris claro
- * border-radius: 8px → Esquinas redondeadas
- * cursor: pointer → Manita al pasar el mouse
- * transition → Animación suave
- */
 .filter-btn {
-  padding: 0.75rem 1.5rem;
-  background-color: white;
-  color: #374151;
-  border: 2px solid #e5e7eb;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background-color: transparent;
+  color: var(--text-sidebar);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
+  text-align: left;
 }
 
-/**
- * Hover del botón
- */
 .filter-btn:hover {
-  border-color: #3b82f6;
-  color: #3b82f6;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
-/**
- * Botón activo (filtro seleccionado)
- *
- * background-color: #3b82f6 → Fondo azul
- * color: white → Texto blanco
- * border-color: #3b82f6 → Borde azul
- * box-shadow → Sombra más pronunciada
- */
 .filter-btn-active {
-  background-color: #3b82f6;
-  color: white;
-  border-color: #3b82f6;
-  box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+  background-color: var(--color-primary);
+  color: var(--text-light);
+  border-color: var(--color-primary);
+  font-weight: 600;
 }
 
-/**
- * Hover del botón activo (no debe cambiar mucho)
- */
 .filter-btn-active:hover {
-  background-color: #2563eb;
-  border-color: #2563eb;
-  color: white;
-}
-
-/**
- * Active state (cuando se presiona)
- */
-.filter-btn:active {
-  transform: translateY(0);
-}
-
-/**
- * RESPONSIVE: Adaptación para tablets
- */
-@media (max-width: 768px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .stat-card:last-child {
-    grid-column: 1 / -1; /* Ocupa ambas columnas */
-  }
-}
-
-/**
- * RESPONSIVE: Adaptación para móviles
- */
-@media (max-width: 640px) {
-  .filters-container {
-    padding: 0 1rem;
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .stat-card:last-child {
-    grid-column: auto; /* Resetea el span */
-  }
-
-  .stat-card {
-    padding: 1rem;
-  }
-
-  .stat-value {
-    font-size: 1.75rem;
-  }
-
-  .filter-buttons {
-    flex-direction: column;
-  }
-
-  .filter-btn {
-    width: 100%;
-    justify-content: center;
-  }
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--text-light);
 }
